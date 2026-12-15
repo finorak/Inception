@@ -11,3 +11,5 @@
 
 - [Docker engine Installation](https://docs.docker.com/engine/install/debian/)
 - [Building best practice](https://docs.docker.com/build/building/best-practices/)
+- [Write your first Dockerfile](https://docs.docker.com/learn/content/write-your-first-dockerfile/)
+- [Dockerfile vs docker-compose.yaml](https://www.reddit.com/r/docker/comments/ujbspp/dockerfile_vs_dockercomposeyaml_im_having_a_hard/)
