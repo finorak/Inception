@@ -10,3 +10,4 @@
 ## Resources
 
 - [Docker engine Installation](https://docs.docker.com/engine/install/debian/)
+- [Building best practice](https://docs.docker.com/build/building/best-practices/)
