@@ -26,4 +26,4 @@
 - [Nginx news](https://nginx.org/news.html)
 - [Wordpress Release](https://wordpress.org/download/releases/)
 - [Difference between Dockerfile Compose and Dockerfile](https://stackoverflow.com/questions/29480099/whats-the-difference-between-docker-compose-vs-dockerfile)
-- [Dockerizing Nginx](https://medium.com/@srikanthjosyula/dockerizing-nginx-a-step-by-step-guide-for-beginners-a9bdc1944a44)
+- [Dockerizing nginx](https://medium.com/@srikanthjosyula/dockerizing-nginx-a-step-by-step-guide-for-beginners-a9bdc1944a44)
