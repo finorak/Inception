@@ -1,5 +1,5 @@
 # Base image to pull
-FROM nginx:1.30.9
+FROM nginx:1.31.10-alpine
 
 # Running command at buildtime so that
 # it is stored accros image
