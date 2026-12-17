@@ -34,3 +34,4 @@
 - [Reverse proxy](https://www.f5.com/glossary/reverse-proxy)
 - [What is nginx](https://www.reddit.com/r/nginx/comments/mvatwk/what_is_nginx_explain_to_me_like_im_5_because_im/)
 - [Proxy vs Reverse Proxy](https://www.youtube.com/watch?v=4NB0NDtOwIQ)
+- [Nginx serving compressed multiple static files](https://dev.to/alxizr/nginx-serving-compressed-multiple-static-files-w-unique-paths-using-docker-for-improved-performance-501g)
