@@ -7,6 +7,11 @@
   - [Resources](#resources)
 <!--toc:end-->
 
+
+## Description
+
+Description goes here
+
 ## Resources
 
 - [Docker engine Installation](https://docs.docker.com/engine/install/debian/)
@@ -39,3 +44,5 @@
 - [Local Nginx to container](https://forums.docker.com/t/local-nginx-to-wordpress-php-fpm-container/124276)
 - [Purpose of nginx daemon off](https://labex.io/questions/what-is-the-purpose-of-the-nginx-g-daemon-off-command-in--871954)
 - [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security)
+- [Difference between cmd, run, entrypoing](https://www.baeldung.com/ops/dockerfile-run-cmd-entrypoint)
+- [Mariadb docker](https://www.ionos.fr/digitalguide/hebergement/aspects-techniques/mariadb-docker/)
