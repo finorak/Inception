@@ -50,5 +50,10 @@ Description goes here
 - [Mariadb docker](https://www.ionos.fr/digitalguide/hebergement/aspects-techniques/mariadb-docker/)
 - [Wordpress deployment with nginx, php-fpm and Mariadb](https://medium.com/swlh/wordpress-deployment-with-nginx-php-fpm-and-mariadb-using-docker-compose-55f59e5c1a)
 - man
+- [Docker compose](https://docs.docker.com/reference/compose-file/build/#no_cache)
+- [Docker compose man page](https://manpages.org/docker-compose)
+- [Docker compose context guid](https://www.baeldung.com/ops/docker-compose-context-guide)
+- [Custom name for docker with docker-compose.yml]
+- [Beginer frindly on how to install Mariadb](https://medium.com/illumination/how-i-installed-mariadb-in-docker-a-beginner-friendly-guide-46f15c8ffc03)
 
 ## Instructions

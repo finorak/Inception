@@ -5,7 +5,7 @@ FROM nginx:1.31.10-alpine
 
 COPY ./tools/nginx.conf /etc/nginx/nginx.conf
 
-EXPOSE 8080
+EXPOSE 8000
 
 # Running command at buildtime so that
 # it is stored accros image
