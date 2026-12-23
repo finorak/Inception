@@ -4,7 +4,9 @@
 
 <!--toc:start-->
 - [Inception](#inception)
+  - [Description](#description)
   - [Resources](#resources)
+  - [Instructions](#instructions)
 <!--toc:end-->
 
 
@@ -46,3 +48,7 @@ Description goes here
 - [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security)
 - [Difference between cmd, run, entrypoing](https://www.baeldung.com/ops/dockerfile-run-cmd-entrypoint)
 - [Mariadb docker](https://www.ionos.fr/digitalguide/hebergement/aspects-techniques/mariadb-docker/)
+- [Wordpress deployment with nginx, php-fpm and Mariadb](https://medium.com/swlh/wordpress-deployment-with-nginx-php-fpm-and-mariadb-using-docker-compose-55f59e5c1a)
+- man
+
+## Instructions
