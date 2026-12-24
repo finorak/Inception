@@ -1,6 +1,6 @@
 FROM wordpress:php8.4-fpm-alpine
 
-RUN apk update
+# RUN apk update
 
 EXPOSE 8080
 

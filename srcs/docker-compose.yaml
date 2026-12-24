@@ -1,18 +1,19 @@
 networks:
     inception_network:
+      name: inception-network
       driver: bridge
 
 services:
+
   wordpress:
     build: ./requirements/wordpress/
     image: wordpress:0.1
     container_name: wordpress
-    # depends:
-    #   - mariadb
     ports:
       - "8080:8080"
     networks:
         - inception_network
+
   nginx:
     build: ./requirements/nginx/
     image: nginx:0.1
@@ -21,6 +22,7 @@ services:
       - "8000:8080"
     networks:
         - inception_network
+
   mariadb:
     build: ./requirements/mariadb/
     image: mariadb:0.1

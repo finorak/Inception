@@ -1,5 +1,14 @@
+up:
+	docker compose -f ./srcs/docker-compose.yaml up
+
 build:
-	echo "Building..."
+	docker compose -f ./srcs/docker-compose.yaml build
 
+down:
+	docker compose -f ./srcs/docker-compose.yaml down
 
-.PHONY: build
+fclean:
+	docker rmi -f $(shell docker images -q)
+	docker builder prune -f
+
+.PHONY: build down up fclean

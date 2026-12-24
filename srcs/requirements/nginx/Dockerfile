@@ -9,7 +9,7 @@ EXPOSE 8000
 
 # Running command at buildtime so that
 # it is stored accros image
-RUN apk update
+# RUN apk update
 
 # Command to lanch on container startup.
 CMD ["nginx", "-g", "daemon off"]
