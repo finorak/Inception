@@ -1,5 +1,6 @@
-FROM wordpress:php8.4-fpm-alpine
+FROM alpine:3.24
 
+# TODO: installing Wordpress on the image
 # RUN apk update
 
 EXPOSE 8080

@@ -1,11 +1,13 @@
+COMPOSE_CMD = docker compose -f ./srcs/docker-compose.yaml
+
 up:
-	docker compose -f ./srcs/docker-compose.yaml up
+	$(COMPOSE_CMD) up
 
 build:
-	docker compose -f ./srcs/docker-compose.yaml build
+	$(COMPOSE_CMD) build
 
 down:
-	docker compose -f ./srcs/docker-compose.yaml down
+	$(COMPOSE_CMD) down
 
 fclean:
 	docker rmi -f $(shell docker images -q)

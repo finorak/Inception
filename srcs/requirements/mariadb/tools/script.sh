@@ -1,1 +1,2 @@
-# TODO: Mariadb script configuration
+#!/bin/sh
+#TODO: Mariadb script configuration

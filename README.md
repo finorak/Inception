@@ -9,7 +9,6 @@
   - [Instructions](#instructions)
 <!--toc:end-->
 
-
 ## Description
 
 Description goes here
@@ -56,8 +55,9 @@ Description goes here
 - [Custom name for docker with docker-compose.yml]
 - [Beginer frindly on how to install Mariadb](https://medium.com/illumination/how-i-installed-mariadb-in-docker-a-beginner-friendly-guide-46f15c8ffc03)
 - [Exposing multiple ports](https://forums.docker.com/t/how-to-use-multiple-containers-with-same-port-and-without-making-those-ports-available-to-the-host-machine/120969/11)
+- [Dockerizing mariadb with alpine](https://community.hetzner.com/tutorials/dockerizing-mariadb-with-alpine-linux/)
 
 ## Instructions
 
-
 ![Inception representation](./images/finorak-Inception-diagram.png)
+-

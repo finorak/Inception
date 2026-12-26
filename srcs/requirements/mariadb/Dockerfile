@@ -1,8 +1,9 @@
-FROM mariadb:13.0.2
+FROM alpine:3.24
 
-EXPOSE 3000
+COPY ./tools/script.sh /usr/local/bin/
 
+RUN apk add --no-cache \
+	mariadb mariadb-client \
+	&& chmod +x /usr/local/bin/script.sh
 
-# TODO:  Creating the database: at runtime ? or at buildtime ?
-# ENTRYPOINT ["./tools/script.sh"]
-CMD ["echo", "'hello world'"]
+ENTRYPOINT ["script.sh"]
