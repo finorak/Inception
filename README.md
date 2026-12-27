@@ -56,6 +56,7 @@ Description goes here
 - [Beginer frindly on how to install Mariadb](https://medium.com/illumination/how-i-installed-mariadb-in-docker-a-beginner-friendly-guide-46f15c8ffc03)
 - [Exposing multiple ports](https://forums.docker.com/t/how-to-use-multiple-containers-with-same-port-and-without-making-those-ports-available-to-the-host-machine/120969/11)
 - [Dockerizing mariadb with alpine](https://community.hetzner.com/tutorials/dockerizing-mariadb-with-alpine-linux/)
+- [Secrets vs .env](https://forums.docker.com/t/understanding-security-implications-of-secrets-vs-env-vars-in-docker-compose/145903)
 
 ## Instructions
 
