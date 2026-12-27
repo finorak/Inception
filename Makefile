@@ -16,6 +16,9 @@ build-service:
 up-service:
 	$(COMPOSE_CMD) up $(SERVICE)
 
+log-service:
+	$(COMPOSE_CMD) logs $(SERVICE)
+
 fclean:
 	docker rmi -f $(shell docker images -q)
 	docker builder prune -f

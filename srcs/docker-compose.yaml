@@ -4,12 +4,18 @@ networks:
       name: inception-network
       driver: bridge
 
+
 # Secrets configuration
 secrets:
-  database_root_passwrod:
-    environment: MYSQL_ROOT_PASSWORD
-  database_name:
-    environment: MYSQL_DATABASE
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  db_password:
+    file: ../secrets/db_password.txt
+
+
+# Volumes configuration
+# volumes:
+#     - value
 
 
 # Services configurations
@@ -21,27 +27,33 @@ services:
     container_name: mariadb
     networks:
       - inception_network
+    environment:
+        DB_NAME: inception_db
+        MYSQL_USER: ${MYSQL_USER}
     secrets:
-      - database_root_passwrod
-      - database_name
+      - db_root_password
+      - db_password
+    restart: always
 
-  wordpress:
-    build: ./requirements/wordpress/
-    image: wordpress:0.1
-    container_name: wordpress
-    networks:
-      - inception_network
-    depends_on:
-      - mariadb
-
-  nginx:
-    build: ./requirements/nginx/
-    image: nginx:0.1
-    container_name: nginx
-    ports:
-      - 443:443
-    networks:
-      - inception_network
-    depends_on:
-      - wordpress
+  # wordpress:
+  #   build: ./requirements/wordpress/
+  #   image: wordpress:0.1
+  #   container_name: wordpress
+  #   networks:
+  #     - inception_network
+  #   depends_on:
+  #     - mariadb
+  #   restart: always
+  #
+  # nginx:
+  #   build: ./requirements/nginx/
+  #   image: nginx:0.1
+  #   container_name: nginx
+  #   ports:
+  #     - 443:443
+  #   networks:
+  #     - inception_network
+  #   depends_on:
+  #     - wordpress
+  #   restart: always
 

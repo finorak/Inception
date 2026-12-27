@@ -1,9 +1,13 @@
 FROM alpine:3.24
 
-COPY ./tools/script.sh /usr/local/bin/
 
 RUN apk add --no-cache \
-	mariadb mariadb-client \
-	&& chmod +x /usr/local/bin/script.sh
+	mariadb mariadb-client
 
-ENTRYPOINT ["script.sh"]
+COPY ./tools/script.sh /usr/local/bin/
+
+RUN chmod +x /usr/local/bin/script.sh
+
+EXPOSE 3306
+
+ENTRYPOINT ["/usr/local/bin/script.sh"]

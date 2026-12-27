@@ -57,6 +57,11 @@ Description goes here
 - [Exposing multiple ports](https://forums.docker.com/t/how-to-use-multiple-containers-with-same-port-and-without-making-those-ports-available-to-the-host-machine/120969/11)
 - [Dockerizing mariadb with alpine](https://community.hetzner.com/tutorials/dockerizing-mariadb-with-alpine-linux/)
 - [Secrets vs .env](https://forums.docker.com/t/understanding-security-implications-of-secrets-vs-env-vars-in-docker-compose/145903)
+- [Managing secrets without vault](https://wbarillon.medium.com/managing-secrets-without-vault-securing-production-secrets-with-docker-compose-d12c93ad3ae3)
+- [Docker Container Initialization](https://www.baeldung.com/ops/docker-exec-process-replacement)
+- [Managing secrts](https://docs.docker.com/compose/how-tos/use-secrets/)
+- [Mariadb docs](https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-install-db)
+- [Mariadb and alpine](https://wiki.alpinelinux.org/wiki/MariaDB?__goaway_challenge=cookie&__goaway_id=7bff75114724b8bf821fe09d785f82f3)
 
 ## Instructions
 
