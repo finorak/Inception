@@ -11,6 +11,10 @@ secrets:
     file: ../secrets/db_root_password.txt
   db_password:
     file: ../secrets/db_password.txt
+  db_host:
+    file: ../secrets/db_host.txt
+  user_mail:
+    file: ../secrets/user_email.txt
 
 
 # Volumes configuration
@@ -22,6 +26,13 @@ volumes:
       type: none
       o: bind
       device: ~/data/mariadb/
+  wordpress_sites:
+    name: "inception_sites_volumes"
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ~/data/wordpress/
 
 
 # Services configurations
@@ -29,7 +40,7 @@ services:
 
   mariadb:
     build: ./requirements/mariadb/
-    image: mariadb:0.1
+    image: mariadb
     container_name: mariadb
     networks:
       - inception_network
@@ -43,16 +54,26 @@ services:
       - db_data:/var/lib/mysql/
     restart: always
 
-  # wordpress:
-  #   build: ./requirements/wordpress/
-  #   image: wordpress:0.1
-  #   container_name: wordpress
-  #   networks:
-  #     - inception_network
-  #   depends_on:
-  #     - mariadb
-  #   restart: always
-  #
+  wordpress:
+    build: ./requirements/wordpress/
+    image: wordpress
+    container_name: wordpress
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      MYSQL_USER: ${MYSQL_USER}
+      DB_NAME: inception_db
+    secrets:
+      - db_password
+      - db_host
+      - user_mail
+    networks:
+      - inception_network
+    depends_on:
+      - mariadb
+    volumes:
+      - wordpress_sites:/var/www/wordpress
+    restart: always
+
   # nginx:
   #   build: ./requirements/nginx/
   #   image: nginx:0.1

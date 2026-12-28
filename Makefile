@@ -4,8 +4,8 @@ SERVICE ?= mariadb
 .DEFAULT_GOAL := build
 
 create-dir:
-	mkdir -p /home/$(USER)/data/mariadb
-	mkdir -p /home/$(USER)/data/wordpress
+	mkdir -p ~/data/mariadb
+	mkdir -p ~/data/wordpress
 
 up: create-dir
 	$(COMPOSE_CMD) up -d --build
