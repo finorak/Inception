@@ -3,15 +3,21 @@ FROM alpine:3.24
 
 # Where do we want to work
 
-# Running command at buildtime so that
-# it is stored accros image
-# TODO: installing nginx in the image
-# RUN 
-
-COPY ./tools/nginx.conf /etc/nginx/nginx.conf
-
-EXPOSE 8000
+# Installing dependencies
+RUN apk add --no-cache \
+    openssl curl ca-certificates \
+    nginx
 
 
-# Command to lanch on container startup, might be this or not.
-# CMD ["nginx", "-g", "daemon off;"]
+# ==== COPY CONFIGURATION START ====
+RUN mkdir -p /etc/nginx/
+COPY ./conf/nginx.conf /etc/nginx/
+# ==== COPY CONFIGURATION END ====
+
+# TODO: only allow 443 in the future, but since it works for now
+# we'll use it till we rich changing the conf.
+EXPOSE 443
+# THIS IS FOR TES
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

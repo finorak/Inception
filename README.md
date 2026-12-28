@@ -68,6 +68,10 @@ Description goes here
 - [Why i love wp-cli](https://lumumbas-blog.co.ke/this-is-why-i-love-wp-cli/)
 - [php-fpm](https://linux.die.net/man/8/php-fpm)
 - [What is php-fpm](https://www.stackscale.com/blog/php-fpm-high-traffic-websites/)
+- [mysql command](https://dev.mysql.com/doc/refman/9.7/en/mysql.html)
+- [Unlocking nginx](https://www.youtube.com/watch?v=YsxYX30bkx4)
+- [Understanding nginx.conf](https://medium.com/@joeducer.official/understanding-nginx-conf-the-file-that-controls-everything-your-server-does-05b824b867c0)
+- [php-fpm listen directive](https://serversforhackers.com/c/php-fpm-configuration-the-listen-directive)
 
 ## Instructions
 

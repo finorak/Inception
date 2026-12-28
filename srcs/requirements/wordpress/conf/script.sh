@@ -19,8 +19,9 @@ cd "$WORDPRESS_SITE_PATH"
 if [ ! -e wp-config.php ]; then
   # Downloading wordpress
   wp core download \
-    --locale=nl_NL \
-    --path=$WORDPRESS_SITE_PATH
+    --locale=en_US \
+    --path=$WORDPRESS_SITE_PATH \
+    --allow-root
 
   # Creating config
   wp config create \
@@ -39,7 +40,8 @@ if [ ! -e wp-config.php ]; then
     --admin_password=$ROOT_PASSWORD \
     --admin_email=$USER_MAIL \
     --path=$WORDPRESS_SITE_PATH \
-    --skip-email
+    --skip-email \
+    --allow-root
 fi
 
 exec php-fpm85 -F
