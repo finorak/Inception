@@ -13,9 +13,9 @@ MYSQL_PASSWORD=$(cat /run/secrets/db_password)
 mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld /var/lib/mysql
 
-if [ ! -d "/var/lib/mysql/mysql" ]; then
-	mariadb-install-db --user=mysql --datadir=/var/lib/mysql >/dev/null
-	mariadbd --user=$MYSQL_USER --bootstrap <<EOF
+if [ ! -e "/var/lib/mysql/${DB_NAME}" ]; then
+  mariadb-install-db --user=mysql --datadir=/var/lib/mysql >/dev/null
+  mariadbd --user=mysql --bootstrap <<EOF
 USE mysql;
 FLUSH PRIVILEGES;
 ALTER USER 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}';
@@ -26,4 +26,4 @@ FLUSH PRIVILEGES;
 EOF
 fi
 
-exec mariadbd --user=mysql --bind-address=0.0.0.0 --skip-network=0
+exec mariadbd --user=mysql --bind-address=0.0.0.0 --skip-networking=0

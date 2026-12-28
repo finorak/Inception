@@ -1,26 +1,34 @@
 COMPOSE_CMD := docker compose -f ./srcs/docker-compose.yaml
-SERVICE ?=
+SERVICE ?= mariadb
 
-up:
-	$(COMPOSE_CMD) up
+.DEFAULT_GOAL := build
 
-build:
+create-dir:
+	mkdir -p /home/$(USER)/data/mariadb
+	mkdir -p /home/$(USER)/data/wordpress
+
+up: create-dir
+	$(COMPOSE_CMD) up -d --build
+
+build: create-dir
 	$(COMPOSE_CMD) build
 
 down:
-	$(COMPOSE_CMD) down
+	$(COMPOSE_CMD) down -v
 
 build-service:
 	$(COMPOSE_CMD) build $(SERVICE)
 
 up-service:
-	$(COMPOSE_CMD) up $(SERVICE)
+	$(COMPOSE_CMD) up -d --build $(SERVICE)
 
 log-service:
 	$(COMPOSE_CMD) logs $(SERVICE)
 
+ps:
+	$(COMPOSE_CMD) ps
+
 fclean:
 	docker rmi -f $(shell docker images -q)
-	docker builder prune -f
 
-.PHONY: build down up fclean build-service up-service
+.PHONY: build down up fclean build-service up-service ps create-dir
