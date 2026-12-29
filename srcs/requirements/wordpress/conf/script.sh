@@ -23,11 +23,6 @@ if [ ! -e wp-config.php ]; then
     --path=$WORDPRESS_SITE_PATH \
     --allow-root
 
-  counter=0
-  until [ $counter -gt 5 && ! wp core is-installed ]; do
-    sleep 1
-    ( (counter++) )
-  done
   # Creating config
   wp config create \
     --dbname=$DB_NAME \

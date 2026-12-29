@@ -74,6 +74,8 @@ Description goes here
 - [php-fpm listen directive](https://serversforhackers.com/c/php-fpm-configuration-the-listen-directive)
 - [nginx.conf directive documentation](https://man.openbsd.org/OpenBSD-5.5/nginx.conf.5)
 - [nginx location directive](https://www.keycdn.com/support/nginx-location-directive)
+- [local secure web server with nginx and ssl](https://arie-m-prasetyo.medium.com/local-secure-web-server-with-nginx-and-ssl-125256e7a2f5)
+- [Foold proof your nginx](https://blog.nginx.org/blog/future-proof-your-tls-adopting-post-quantum-cryptography-today-with-nginx)
 
 ## Instructions
 
