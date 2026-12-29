@@ -72,6 +72,7 @@ Description goes here
 - [Unlocking nginx](https://www.youtube.com/watch?v=YsxYX30bkx4)
 - [Understanding nginx.conf](https://medium.com/@joeducer.official/understanding-nginx-conf-the-file-that-controls-everything-your-server-does-05b824b867c0)
 - [php-fpm listen directive](https://serversforhackers.com/c/php-fpm-configuration-the-listen-directive)
+- [nginx.conf directive documentation](https://man.openbsd.org/OpenBSD-5.5/nginx.conf.5)
 
 ## Instructions
 

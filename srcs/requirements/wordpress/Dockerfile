@@ -17,7 +17,7 @@ RUN wget https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.ph
     && mv wp-cli.phar /usr/local/bin/wp
 
 COPY ./conf/script.sh /usr/local/bin/
-COPY ./conf/www.conf /etc/php-fpm.d/www.conf
+COPY ./conf/www.conf /etc/php85/php-fpm.d/
 RUN chmod +x /usr/local/bin/script.sh
 
 EXPOSE 9000

@@ -31,4 +31,6 @@ ps:
 fclean:
 	docker rmi -f $(shell docker images -q)
 
-.PHONY: build down up fclean build-service up-service ps create-dir
+re: down fclean build
+
+.PHONY: build down up fclean build-service up-service ps create-dir re

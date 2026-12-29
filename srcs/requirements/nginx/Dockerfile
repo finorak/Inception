@@ -17,7 +17,5 @@ COPY ./conf/nginx.conf /etc/nginx/
 # TODO: only allow 443 in the future, but since it works for now
 # we'll use it till we rich changing the conf.
 EXPOSE 443
-# THIS IS FOR TES
-EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
