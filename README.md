@@ -73,6 +73,7 @@ Description goes here
 - [Understanding nginx.conf](https://medium.com/@joeducer.official/understanding-nginx-conf-the-file-that-controls-everything-your-server-does-05b824b867c0)
 - [php-fpm listen directive](https://serversforhackers.com/c/php-fpm-configuration-the-listen-directive)
 - [nginx.conf directive documentation](https://man.openbsd.org/OpenBSD-5.5/nginx.conf.5)
+- [nginx location directive](https://www.keycdn.com/support/nginx-location-directive)
 
 ## Instructions
 

@@ -87,6 +87,6 @@ services:
     depends_on:
       - wordpress
     volumes:
-      - wordpress_sites:/var/www/html/wordpress
+      - wordpress_sites:/var/www/html/
     restart: always
 
