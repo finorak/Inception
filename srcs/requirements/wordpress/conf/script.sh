@@ -16,37 +16,34 @@ WORDPRESS_SITE_PATH=/var/www/wordpress
 mkdir -p "$WORDPRESS_SITE_PATH"
 cd "$WORDPRESS_SITE_PATH"
 
-if [ ! -e wp-config.php ]; then
-  # Downloading wordpress
-  wp core download \
-    --locale=en_US \
-    --path=$WORDPRESS_SITE_PATH \
-    --allow-root
+if ! wp core is-installed 2>/dev/null; then
+	if [ ! -e wp-config.php ]; then
+		# Downloading wordpress
+		wp core download \
+			--locale=en_US \
+			--path=$WORDPRESS_SITE_PATH \
+			--allow-root
 
-  counter=0
-  until [ $counter -gt 5 && ! wp core is-installed ]; do
-    sleep 1
-    ( (counter++) )
-  done
-  # Creating config
-  wp config create \
-    --dbname=$DB_NAME \
-    --dbuser=$MYSQL_USER \
-    --dbpass=$ROOT_PASSWORD \
-    --dbhost=mariadb:$MARIADB_PORT \
-    --path=$WORDPRESS_SITE_PATH \
-    --allow-root
+		# Creating config
+		wp config create \
+			--dbname=$DB_NAME \
+			--dbuser=$MYSQL_USER \
+			--dbpass=$ROOT_PASSWORD \
+			--dbhost=mariadb:$MARIADB_PORT \
+			--path=$WORDPRESS_SITE_PATH \
+			--allow-root
 
-  # Installing the downloaded version of wordpress
-  wp core install \
-    --url=$DOMAIN_NAME \
-    --title=Inception \
-    --admin_user=$MYSQL_USER \
-    --admin_password=$ROOT_PASSWORD \
-    --admin_email=$USER_MAIL \
-    --path=$WORDPRESS_SITE_PATH \
-    --skip-email \
-    --allow-root
+		# Installing the downloaded version of wordpress
+		wp core install \
+			--url=$DOMAIN_NAME \
+			--title=Inception \
+			--admin_user=$MYSQL_USER \
+			--admin_password=$ROOT_PASSWORD \
+			--admin_email=$USER_MAIL \
+			--path=$WORDPRESS_SITE_PATH \
+			--skip-email \
+			--allow-root
+	fi
 fi
 
 exec php-fpm85 -F

@@ -74,6 +74,7 @@ Description goes here
 - [php-fpm listen directive](https://serversforhackers.com/c/php-fpm-configuration-the-listen-directive)
 - [nginx.conf directive documentation](https://man.openbsd.org/OpenBSD-5.5/nginx.conf.5)
 - [nginx location directive](https://www.keycdn.com/support/nginx-location-directive)
+- [Docker compose healthcheck directive](https://cyberpanel.net/blog/docker-compose-healthcheck)
 
 ## Instructions
 

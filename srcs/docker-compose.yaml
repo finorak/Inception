@@ -15,6 +15,10 @@ secrets:
     file: ../secrets/db_host.txt
   user_mail:
     file: ../secrets/user_email.txt
+  certificate:
+    file: ../secrets/certificate.crt
+  private_key:
+    file: ../secrets/private.key
 
 
 # Volumes configuration
@@ -52,6 +56,12 @@ services:
       - db_password
     volumes:
       - db_data:/var/lib/mysql/${DB_NAME}
+    healthcheck:
+    test: ["CMD", "mariadb-admin ping -h 127.0.0.1 -u root --password=$$(cat /run/secrets/db_root_password) || exit 1"]
+      timeout: 10s
+      interval: 5s
+      retries: 5
+      start_perdiod: 5s
     restart: always
 
   wordpress:
@@ -69,7 +79,14 @@ services:
     networks:
       - inception_network
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wp core is-installed --path=/var/www/html/wordpress --allow-root || exit 1"]
+      start_period: 15s
+      interval: 10s
+      timeout: 5s
+      retries: 3
     volumes:
       - wordpress_sites:/var/www/wordpress
     restart: always
@@ -82,10 +99,14 @@ services:
       - 443:443
     environment:
       DOMAIN_NAME: ${DOMAIN_NAME}
+    secrets:
+      - certificate
+      - private_key
     networks:
       - inception_network
     depends_on:
-      - wordpress
+      wordpress:
+        condition: service_healthy
     volumes:
       - wordpress_sites:/var/www/html/
     restart: always
