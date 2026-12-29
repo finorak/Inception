@@ -16,10 +16,10 @@ build: create-dir
 down:
 	$(COMPOSE_CMD) down -v
 
-build-service:
+build-service: create-dir
 	$(COMPOSE_CMD) build $(SERVICE)
 
-up-service:
+up-service: create-dir
 	$(COMPOSE_CMD) up -d --build $(SERVICE)
 
 log-service:
@@ -30,6 +30,7 @@ ps:
 
 fclean:
 	docker rmi -f $(shell docker images -q)
+	sudo rm -rf ~/data/
 
 re: down fclean build
 
