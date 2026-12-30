@@ -75,9 +75,9 @@ Description goes here
 - [nginx.conf directive documentation](https://man.openbsd.org/OpenBSD-5.5/nginx.conf.5)
 - [nginx location directive](https://www.keycdn.com/support/nginx-location-directive)
 - [Docker compose healthcheck directive](https://cyberpanel.net/blog/docker-compose-healthcheck)
-
 - [Local secure nginx with openssl](https://arie-m-prasetyo.medium.com/local-secure-web-server-with-nginx-and-ssl-125256e7a2f5)
 - [Fool proof nginx](https://blog.nginx.org/blog/future-proof-your-tls-adopting-post-quantum-cryptography-today-with-nginx)
+- [Configure an FTP server](https://www.ionos.fr/digitalguide/serveur/configuration/configurer-un-serveur-ftp/)
 
 ## Instructions
 

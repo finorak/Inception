@@ -12,7 +12,7 @@ secrets:
   db_password:
     file: ../secrets/db_password.txt
   db_host:
-    file: ../secrets/db_host.txt
+    file: ../secrets/mariadb_port.txt
   user_mail:
     file: ../secrets/user_email.txt
   certificate:

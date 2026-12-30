@@ -14,7 +14,7 @@ build: create-dir
 	$(COMPOSE_CMD) build
 
 down:
-	$(COMPOSE_CMD) down
+	$(COMPOSE_CMD) down -v
 
 build-service: create-dir
 	$(COMPOSE_CMD) build $(SERVICE)
