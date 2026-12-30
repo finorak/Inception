@@ -126,7 +126,7 @@ services:
       wordpress:
         condition: service_healthy
     volumes:
-      - wordpress_sites:/var/www/html/
+      - wordpress_sites:/var/www/html/wordpress
     restart: always
 
   # BONUS SETUP

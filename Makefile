@@ -1,5 +1,4 @@
 COMPOSE_CMD := docker compose -f ./srcs/docker-compose.yaml
-BONUS_COMPOSE_CMD := docker compose -f ./srcs/requirements/bonus/docker-compose.yaml
 SERVICE ?= mariadb
 
 .DEFAULT_GOAL := up
@@ -31,7 +30,7 @@ ps:
 	$(COMPOSE_CMD) ps
 
 fclean:
-	docker rmi -f $(shell docker images -q)
+	$(COMPOSE_CMD) down --rmi all
 	sudo rm -rf ~/data/
 
 re: down fclean up
