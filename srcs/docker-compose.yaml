@@ -122,17 +122,26 @@ services:
     restart: always
 
   # BONUS SETUP
-  vsftpd:
+  ftd:
     build: ./requirements/bonus/ftp/
-    image: vsftpd:0.1
-    container_name: vsftpd
+    image: ftd:0.1
+    container_name: ftd
     environment:
       FTP_USER: ${FTP_USER}
     secrets:
       - ftp_password
     ports:
-      - "21100-21110:21100-21110"
       - 2211:2211
     volumes:
       - wordpress_sites:/home/ftpuser/ftp/files
+    restart: always
+
+  grafna:
+    build: ./requirements/bonus/grafna
+    image: grafna:0.1
+    container_name: grafna
+    environment:
+      GRAFNA_USER: ${GRAFNA_USER}
+    ports:
+      - 3000:3000
     restart: always

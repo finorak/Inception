@@ -81,6 +81,8 @@ Description goes here
 - [Vsftpd config](https://linux.die.net/man/5/vsftpd.conf)
 - [ftp alternative](https://fromsmash.com/alternatives/ftp)
 - [Uploading files with curl](https://medium.com/@petehouston/upload-files-with-curl-93064dcccc76)
+- [alpine and grafna](https://kb.shells.com/tutorials/Alpine_Linux_Latest/Grafana/)
+- [Install grafna](https://www.kimsufi.com/fr/blog/install-prometheus-grafana-dedicated-server/)
 
 ## Instructions
 
