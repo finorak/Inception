@@ -86,6 +86,7 @@ Description goes here
 - [metrics collection with grafna](https://wiki.linux-server-admin.com/software/metrics-collection/grafana/configuration)
 - [Adminer setup](https://aney.co.uk/guides/adminer-setup.html)
 - [Wordpress reddit](https://www.reddit.com/r/Wordpress/comments/180fe4n/does_using_redis_make_a_big_difference_for_a/)
+- [Redis.conf documentation](https://redis-docs.ru/operate/oss_and_stack/management/config/)
 
 ## Instructions
 

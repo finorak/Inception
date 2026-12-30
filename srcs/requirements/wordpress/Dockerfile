@@ -11,6 +11,7 @@ RUN apk add --no-cache \
     php85-iconv php85-intl php85-sodium \
     php85-zip curl wget mariadb-client
 
+RUN curl -fsSL https://packages.redis.io/redis-cli/install.sh | sh
 # Installing wp-cli
 RUN wget https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
     && chmod +x wp-cli.phar \

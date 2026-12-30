@@ -6,7 +6,6 @@
 #   - run server (?)
 
 #TODO: Add a guard so that wordpress doesn't always redoanload or reinstall
-set -e
 ROOT_PASSWORD=$(cat /run/secrets/db_password)
 MARIADB_PORT=$(cat /run/secrets/db_host)
 ADMIN_MAIL=$(cat /run/secrets/user_mail)
@@ -37,8 +36,12 @@ if [ ! -f wp-config.php ]; then
     --allow-root
 fi
 
+wp config set "WP_REDIS_HOST" redis --allow-root
+wp config set "WP_REDIS_PORT" 6379 --allow-root
+wp config set "WP_CACHE" true --allow-root
+
 # Install wordpress
-if ! wp core is-installed --allow-root 2>/dev/null; then
+if ! wp core is-installed --path="$WORDPRESS_SITE_PATH" --allow-root 2>/dev/null; then
   wp core install \
     --url="$DOMAIN_NAME" \
     --title=Inception \
@@ -51,15 +54,23 @@ if ! wp core is-installed --allow-root 2>/dev/null; then
 fi
 
 # Creat second user (optional but just for the love of the game I created it)
-if ! wp user get "$DB_USER" --allow-root 2>/dev/null; then
+if ! wp user get "$DB_USER" --path="$WORDPRESS_SITE_PATH" --allow-root 2>/dev/null; then
   wp user create "$DB_USER" "$DB_USER_EMAIL" \
     --role=author \
     --user_pass="$USER_PASSWORD" \
     --allow-root
 fi
 
-wget "http://www.adminer.org/latest.php" -O "$WORDPRESS_SITE_PATH/adminer.php"
+if [ ! -f "$WORDPRESS_SITE_PATH/adminer.php" ]; then
+  wget "http://www.adminer.org/latest.php" -O "$WORDPRESS_SITE_PATH/adminer.php"
+fi
 # chmod 755 "$WORDPRESS_SITE_PATH/adminer.php"
+
+if ! wp plugin is-installed redis-cache --path="$WORDPRESS_SITE_PATH" --allow-root 2>/dev/null; then
+  wp plugin install redis-cache --path="$WORDPRESS_SITE_PATH" --activate --allow-root
+fi
+
+wp redis enable --allow-root
 
 chown -R nobody:nobody "$WORDPRESS_SITE_PATH"
 # Wordpress couldn't update the databse before adding
