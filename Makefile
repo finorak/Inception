@@ -6,6 +6,7 @@ SERVICE ?= mariadb
 create-dir:
 	mkdir -p ~/data/mariadb
 	mkdir -p ~/data/wordpress
+	mkdir -p ~/data/resume
 	mkdir -p ~/data/backup
 
 up: create-dir
@@ -33,6 +34,6 @@ fclean:
 	$(COMPOSE_CMD) down --rmi all
 	sudo rm -rf ~/data/
 
-re: down fclean up
+re: fclean up
 
 .PHONY: build down up fclean build-service up-service ps create-dir re

@@ -12,6 +12,8 @@ RUN apk add --no-cache \
 # ==== COPY CONFIGURATION START ====
 RUN mkdir -p /etc/nginx/
 COPY ./conf/nginx.conf /etc/nginx/
+COPY ./conf/resume.conf /etc/nginx/conf.d/
+COPY ./tools/resume/. /var/www/resume/
 # ==== COPY CONFIGURATION END ====
 
 # TODO: only allow 443 in the future, but since it works for now

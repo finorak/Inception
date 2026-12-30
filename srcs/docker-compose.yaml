@@ -41,6 +41,13 @@ volumes:
       type: none
       o: bind
       device: ~/data/wordpress/
+  resume_volume:
+    name: "resume_sites_volumes"
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ~/data/resume/
   backup_volume:
     name: "backup_volumes"
     driver: local
@@ -126,7 +133,8 @@ services:
       wordpress:
         condition: service_healthy
     volumes:
-      - wordpress_sites:/var/www/html/wordpress
+      - wordpress_sites:/var/www/wordpress
+      - resume_volume:/var/www/resume
     restart: always
 
   # BONUS SETUP
