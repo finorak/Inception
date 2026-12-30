@@ -1,11 +1,9 @@
 FROM alpine:3.24
 
-RUN apk add --no-cache \
-    libc6-compat curl
 
 COPY ./conf/script.sh /usr/local/bin/
+COPY ./conf/backup_script.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/script.sh
-
-EXPOSE 3000
+RUN chmod +x /usr/local/bin/backup_script.sh
 
 CMD ["/usr/local/bin/script.sh"]

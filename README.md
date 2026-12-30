@@ -83,6 +83,7 @@ Description goes here
 - [Uploading files with curl](https://medium.com/@petehouston/upload-files-with-curl-93064dcccc76)
 - [alpine and grafna](https://kb.shells.com/tutorials/Alpine_Linux_Latest/Grafana/)
 - [Install grafna](https://www.kimsufi.com/fr/blog/install-prometheus-grafana-dedicated-server/)
+- [metrics collection with grafna](https://wiki.linux-server-admin.com/software/metrics-collection/grafana/configuration)
 
 ## Instructions
 

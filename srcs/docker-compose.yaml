@@ -41,6 +41,13 @@ volumes:
       type: none
       o: bind
       device: ~/data/wordpress/
+  backup_volume:
+    name: "backup_volumes"
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ~/data/backup/
 
 
 # Services configurations
@@ -132,16 +139,16 @@ services:
       - ftp_password
     ports:
       - 2211:2211
+      - "21100-21110:21100-21110"
     volumes:
       - wordpress_sites:/home/ftpuser/ftp/files
     restart: always
 
-  grafna:
-    build: ./requirements/bonus/grafna
-    image: grafna:0.1
-    container_name: grafna
-    environment:
-      GRAFNA_USER: ${GRAFNA_USER}
-    ports:
-      - 3000:3000
+  backup:
+    build: ./requirements/bonus/backup/
+    image: backup:0.1
+    container_name: backup
+    volumes:
+      - db_data:/var/data/
+      - backup_volume:/var/backup_dir/
     restart: always

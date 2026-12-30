@@ -7,6 +7,7 @@ SERVICE ?= mariadb
 create-dir:
 	mkdir -p ~/data/mariadb
 	mkdir -p ~/data/wordpress
+	mkdir -p ~/data/backup
 
 up: create-dir
 	$(COMPOSE_CMD) up -d --build

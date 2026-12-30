@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 PASSWORD=$(cat /run/secrets/ftp_password)
 
 mkdir -p /home/ftpuser/ftp/files
