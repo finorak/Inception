@@ -14,8 +14,8 @@ mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld /var/lib/mysql
 
 if [ ! -d "/var/lib/mysql/mysql" ]; then
-	mariadb-install-db --user=mysql --datadir=/var/lib/mysql >/dev/null
-	mariadbd --user=mysql --bootstrap <<EOF
+  mariadb-install-db --user=mysql --datadir=/var/lib/mysql 2>/dev/null
+  mariadbd --user=mysql --bootstrap <<EOF
 USE mysql;
 FLUSH PRIVILEGES;
 ALTER USER 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}';

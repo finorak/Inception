@@ -1,4 +1,5 @@
 COMPOSE_CMD := docker compose -f ./srcs/docker-compose.yaml
+BONUS_COMPOSE_CMD := docker compose -f ./srcs/requirements/bonus/docker-compose.yaml
 SERVICE ?= mariadb
 
 .DEFAULT_GOAL := up

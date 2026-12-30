@@ -78,6 +78,9 @@ Description goes here
 - [Local secure nginx with openssl](https://arie-m-prasetyo.medium.com/local-secure-web-server-with-nginx-and-ssl-125256e7a2f5)
 - [Fool proof nginx](https://blog.nginx.org/blog/future-proof-your-tls-adopting-post-quantum-cryptography-today-with-nginx)
 - [Configure an FTP server](https://www.ionos.fr/digitalguide/serveur/configuration/configurer-un-serveur-ftp/)
+- [Vsftpd config](https://linux.die.net/man/5/vsftpd.conf)
+- [ftp alternative](https://fromsmash.com/alternatives/ftp)
+- [Uploading files with curl](https://medium.com/@petehouston/upload-files-with-curl-93064dcccc76)
 
 ## Instructions
 

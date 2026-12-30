@@ -21,6 +21,8 @@ secrets:
     file: ../secrets/private.key
   db_user_email:
     file: ../secrets/db_user_email.txt
+  ftp_password:
+    file: ../secrets/ftp_password.txt
 
 
 # Volumes configuration
@@ -119,3 +121,18 @@ services:
       - wordpress_sites:/var/www/html/
     restart: always
 
+  # BONUS SETUP
+  vsftpd:
+    build: ./requirements/bonus/ftp/
+    image: vsftpd:0.1
+    container_name: vsftpd
+    environment:
+      FTP_USER: ${FTP_USER}
+    secrets:
+      - ftp_password
+    ports:
+      - "21100-21110:21100-21110"
+      - 2211:2211
+    volumes:
+      - wordpress_sites:/home/ftpuser/ftp/files
+    restart: always
