@@ -61,9 +61,6 @@ if ! wp user get "$DB_USER" --path="$WORDPRESS_SITE_PATH" --allow-root 2>/dev/nu
     --allow-root
 fi
 
-if [ ! -f "$WORDPRESS_SITE_PATH/adminer.php" ]; then
-  wget "http://www.adminer.org/latest.php" -O "$WORDPRESS_SITE_PATH/adminer.php"
-fi
 # chmod 755 "$WORDPRESS_SITE_PATH/adminer.php"
 
 if ! wp plugin is-installed redis-cache --path="$WORDPRESS_SITE_PATH" --allow-root 2>/dev/null; then

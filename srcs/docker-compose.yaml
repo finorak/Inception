@@ -172,3 +172,16 @@ services:
       wordpress:
         condition: service_healthy
     restart: always
+
+  adminer:
+    build: ./requirements/bonus/adminer/
+    image: adminer:0.1
+    container_name: adminer
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    networks:
+        - inception_network
+    volumes:
+      - wordpress_sites:/var/www/wordpress
+    restart: on-failure
