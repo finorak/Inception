@@ -87,6 +87,7 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       DB_USER: ${DB_USER}
       DB_NAME: ${DB_NAME}
+      INCEPTION_NETWORK: inception-network
     secrets:
       - db_root_password
       - db_password

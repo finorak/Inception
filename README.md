@@ -84,6 +84,7 @@ Description goes here
 - [alpine and grafna](https://kb.shells.com/tutorials/Alpine_Linux_Latest/Grafana/)
 - [Install grafna](https://www.kimsufi.com/fr/blog/install-prometheus-grafana-dedicated-server/)
 - [metrics collection with grafna](https://wiki.linux-server-admin.com/software/metrics-collection/grafana/configuration)
+- [Adminer setup](https://aney.co.uk/guides/adminer-setup.html)
 
 ## Instructions
 
