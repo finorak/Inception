@@ -76,6 +76,9 @@ Description goes here
 - [nginx location directive](https://www.keycdn.com/support/nginx-location-directive)
 - [Docker compose healthcheck directive](https://cyberpanel.net/blog/docker-compose-healthcheck)
 
+- [Local secure nginx with openssl](https://arie-m-prasetyo.medium.com/local-secure-web-server-with-nginx-and-ssl-125256e7a2f5)
+- [Fool proof nginx](https://blog.nginx.org/blog/future-proof-your-tls-adopting-post-quantum-cryptography-today-with-nginx)
+
 ## Instructions
 
 ![Inception representation](./images/finorak-Inception-diagram.png)

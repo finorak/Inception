@@ -18,6 +18,7 @@ WORDPRESS_SITE_PATH=/var/www/wordpress
 mkdir -p "$WORDPRESS_SITE_PATH"
 cd "$WORDPRESS_SITE_PATH"
 
+# Download wordpress
 if [ ! -f wp-load.php ]; then
 	wp core download \
 		--locale=en_US \
@@ -25,6 +26,7 @@ if [ ! -f wp-load.php ]; then
 		--allow-root
 fi
 
+# Creating config
 if [ ! -f wp-config.php ]; then
 	wp config create \
 		--dbname=$DB_NAME \
@@ -35,6 +37,7 @@ if [ ! -f wp-config.php ]; then
 		--allow-root
 fi
 
+# Install wordpress
 if ! wp core is-installed --allow-root 2>/dev/null; then
 	wp core install \
 		--url="$DOMAIN_NAME" \
@@ -47,6 +50,7 @@ if ! wp core is-installed --allow-root 2>/dev/null; then
 		--allow-root
 fi
 
+# Creat second user (optional but just for the love of the game I created it)
 if ! wp user get "$DB_USER" --allow-root 2>/dev/null; then
 	wp user create "$DB_USER" "$DB_USER_EMAIL" \
 		--role=author \
@@ -54,6 +58,8 @@ if ! wp user get "$DB_USER" --allow-root 2>/dev/null; then
 		--allow-root
 fi
 
+# Wordpress couldn't update the databse before adding
+# this line, so here it is
 chown -R nobody:nobody "$WORDPRESS_SITE_PATH"
 
 exec php-fpm85 -F

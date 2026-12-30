@@ -1,7 +1,7 @@
 COMPOSE_CMD := docker compose -f ./srcs/docker-compose.yaml
 SERVICE ?= mariadb
 
-.DEFAULT_GOAL := build
+.DEFAULT_GOAL := up
 
 create-dir:
 	mkdir -p ~/data/mariadb
@@ -32,6 +32,6 @@ fclean:
 	docker rmi -f $(shell docker images -q)
 	sudo rm -rf ~/data/
 
-re: down fclean build
+re: down fclean up
 
 .PHONY: build down up fclean build-service up-service ps create-dir re
