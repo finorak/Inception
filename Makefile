@@ -34,9 +34,6 @@ fclean:
 	$(COMPOSE_CMD) down --rmi all
 	sudo rm -rf ~/data/
 
-ps:
-	docker ps
-
 stats:
 	$(COMPOSE_CMD) stats
 
