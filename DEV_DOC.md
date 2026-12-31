@@ -79,6 +79,8 @@ You need the following packages installed in your machine first:
 
 Rename the folder secrets.example into secrets and follow the instruction inside [README](./README.md) and you'll be able to set up the secrets and environment needed to run the project.
 
+You can also change the dns to your liking by adding `127.0.0.1	<custom_dns>` inside `/etc/hosts`
+
 ## Building and launching
 
 At the root of this project there is the file `Makefile` you have the following command:

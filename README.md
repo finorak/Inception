@@ -12,6 +12,7 @@ _This project has been created as part of the 42 curriculum by finorako._
     - [Prerequise](#prerequise)
     - [Secrets folder](#secrets-folder)
     - [env](#env)
+    - [Command instruction](#command-instruction)
   - [Project description](#project-description)
     - [Virtual Machines vs Docker](#virtual-machines-vs-docker)
     - [Secrets vs Environment Variables](#secrets-vs-environment-variables)
@@ -139,6 +140,8 @@ You must add those files (you can rename `secrets.example` to `secrets` and just
 Inside `srcs` there is a file named `.env.example` rename it into `.env` and add the values.
 I already put comments inside it so it should be fairly straightforward.
 
+### Command instruction
+
 Once all those step are done, you can run: `make` and it will `build` and `run` the services.You also have the follwoing commands:
 
 - `make down`: stop services
@@ -193,4 +196,4 @@ table:
 | Manager     | host path mounted | docker managed    |
 | Persistency | Persistent        | Host managed file |
 
-![Inception representation](./images/finorak-Inception-diagram.png)
+![Inception representation](https://github.com/finorak/Inception/blob/main/images/finorak-Inception-diagram.png?raw=true)
