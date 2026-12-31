@@ -114,7 +114,7 @@ Google search AI was used to find resources and explain bugs, ALL CODE WAS MADE 
 
 First of all you need the follwoing prerequis:
 
-- [Docker engine installed](https://linuxize.com/post/how-to-install-docker-on-debian-13/)
+- [Docker engine installed](https://docs.docker.com/engine/install/debian/)
 - [docker compose](https://www.reddit.com/r/docker/comments/1btadto/how_do_i_install_docker_compose/)
 - make
 
