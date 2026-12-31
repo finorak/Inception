@@ -1,17 +1,33 @@
-*This project has been created as part of the 42 curriculum by finorako*
+_This project has been created as part of the 42 curriculum by finorako._
 
 # Inception
 
 <!--toc:start-->
+
 - [Inception](#inception)
   - [Description](#description)
   - [Resources](#resources)
+    - [AI usage](#ai-usage)
   - [Instructions](#instructions)
+    - [Prerequise](#prerequise)
+    - [Secrets folder](#secrets-folder)
+    - [env](#env)
+  - [Project description](#project-description)
+    - [Virtual Machines vs Docker](#virtual-machines-vs-docker)
+    - [Secrets vs Environment Variables](#secrets-vs-environment-variables)
+    - [Docker Network vs Host Netowrk](#docker-network-vs-host-netowrk)
+    - [Docker Volumes vs Bind Mounts](#docker-volumes-vs-bind-mounts)
+
 <!--toc:end-->
 
 ## Description
 
-Description goes here
+Inception is a system administration project focused on building a reproducible,
+production-style WordPress stack without prebuilt application images. Each
+service runs in its own minimal container—NGINX for HTTPS ingress,
+WordPress + PHP-FPM for application serving, and MariaDB for
+persistence—wired together via Docker Compose, environment secrets,
+named volumes, and a dedicated bridge network.
 
 ## Resources
 
@@ -88,7 +104,93 @@ Description goes here
 - [Wordpress reddit](https://www.reddit.com/r/Wordpress/comments/180fe4n/does_using_redis_make_a_big_difference_for_a/)
 - [Redis.conf documentation](https://redis-docs.ru/operate/oss_and_stack/management/config/)
 
+### AI usage
+
+Google search AI was used to find resources and explain bugs, ALL CODE WAS MADE BY myself, no AI was used.
+
 ## Instructions
 
+### Prerequise
+
+First of all you need the follwoing prerequis:
+
+- [Docker engine installed](https://linuxize.com/post/how-to-install-docker-on-debian-13/)
+- [docker compose](https://www.reddit.com/r/docker/comments/1btadto/how_do_i_install_docker_compose/)
+- make
+
+### Secrets folder
+
+For the project to work correctly you need to follow the steps bellow.
+In this project directory you can see a folder named `secrets.example`
+it have many files in it bellow is an explanation of each file:
+
+- `certificate.crt`: this store the certificate used by nginx so that our sit
+  is verifiable and secure.
+- `user_email.txt`: the email of the user user we want to use with wordpress as root.
+- `db_password` and `db_root_password`: the passwords used by mariadb for each user.
+- `db_user_email`: the email of the second user used in wordpress.
+- `private.key`: the key to athenticate oour certificate.
+- `mairadb_port`: the port used to communicate with mariadb MUST be same as the one exposed in [mariadb dockerfile](./srcs/requirements/mariadb/Dockerfile)
+
+You must add those files (you can rename `secrets.example` to `secrets` and just [configure the certificate by following this istruction](https://arie-m-prasetyo.medium.com/local-secure-web-server-with-nginx-and-ssl-125256e7a2f5)
+
+### env
+
+Inside `srcs` there is a file named `.env.example` rename it into `.env` and add the values.
+I already put comments inside it so it should be fairly straightforward.
+
+Once all those step are done, you can run: `make` and it will `build` and `run` the services.You also have the follwoing commands:
+
+- `make down`: stop services
+- `make ps`: view the current services process
+- `make re`: rebuild everything.
+- `make up-service <service_name>`: re lanch that specific service.
+- `make build-service <service_name>`: rebuild that service
+- `make fclean`: remove all container and images and stats.
+- `make create-dir`: create mandatory directory.
+- `make stats`: view project stats.
+
+## Project description
+
+### Virtual Machines vs Docker
+
+| Factor         | Docker                                                                          | Virtual Machines                                        |
+| -------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Memory         | Only use what it needed from host at current time.                              | Once lanched the host lose the resource allocated to VM |
+| Startup time   | As it can run a minimal image its startup is like in miliseconds                | Very slow                                               |
+| Os flexibility | the image must be depending on the host's kernel                                | Very flexible                                           |
+| Portability    | Once it run on someone's machine you can be sure that it works on every machine | Must be specific to hypervisor                          |
+
+### Secrets vs Environment Variables
+
+| Factor   | Secrets                                                                                                              | Environment Variables                                          |
+| -------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Security | Can't be viewd by any sort of container inspector as it is injected into the container `/run/secrets/<secrets_name>` | Can be viewd outside the container using `inspect` for example |
+
+View environment using inspect:
+
+```
+docker inspect mycontainer --format "{{.Config.Env}}"
+```
+
+### Docker Network vs Host Netowrk
+
+As discussed in [this ressource](https://medium.com/@sagar.parkar29/49-understanding-docker-networking-bridge-host-and-none-networks-0a9cf9dbb0f1) we can
+extract the following table bellow:
+
+| Factor   | Host Netword                                                                 | Docker Network                                       |
+| -------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Security | No, everyone that has access to the host's network can do whatever they want | Yes, As it is managed by docker in which is isolated |
+| Speed    | Yes, outperform docker network                                               | No, slower than host network                         |
+
+### Docker Volumes vs Bind Mounts
+
+As discussed in [this resources](https://rafftechnologies.com/learn/guides/docker-volumes-vs-bind-mounts-production) we can extract the following
+table:
+
+| Factor      | Bind Mounts       | Docker volumes    |
+| ----------- | ----------------- | ----------------- |
+| Manager     | host path mounted | docker managed    |
+| Persistency | Persistent        | Host managed file |
+
 ![Inception representation](./images/finorak-Inception-diagram.png)
--

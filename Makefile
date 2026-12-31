@@ -34,6 +34,12 @@ fclean:
 	$(COMPOSE_CMD) down --rmi all
 	sudo rm -rf ~/data/
 
+ps:
+	docker ps
+
+stats:
+	$(COMPOSE_CMD) stats
+
 re: fclean up
 
-.PHONY: build down up fclean build-service up-service ps create-dir re
+.PHONY: build down up fclean build-service up-service ps create-dir re ps stats
